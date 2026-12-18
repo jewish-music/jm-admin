@@ -1,5 +1,5 @@
 // JM Admin — service worker (jm-admin site).
-// jm-admin-v2: the shell paints instantly from inline CSS in
+// jm-admin-v3: the shell paints instantly from inline CSS in
 // index.html; this worker's job is to make repeat opens fast.
 // The old worker forced network-first with cache:'no-cache' on
 // EVERY same-origin request, including the ~500 KB of main-site
@@ -11,7 +11,7 @@
 // version queries, so a version bump fetches fresh code.
 'use strict';
 
-var CACHE = 'jm-admin-v2';
+var CACHE = 'jm-admin-v3';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -43,7 +43,10 @@ self.addEventListener('fetch', function (event) {
   if (isShell) {
     // Shell: network-first so fixes land, cache fallback offline.
     event.respondWith(
-      fetch(req).then(function (res) {
+      // jm-admin-v3: no-cache revalidation — plain fetch could serve
+      // the shell from HTTP cache (Pages max-age=600), pointing at
+      // old ?v= code after a fix deployed.
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
