@@ -7,7 +7,10 @@
 <title>JM Admin</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-admin-512.png" type="image/png">
-<link rel="stylesheet" href="https://jewish-music.github.io/jewish-music/css/app.css?v=227">
+<link rel="preconnect" href="https://jewish-music.github.io" crossorigin>
+<style>html,body{background:#0f0f0f;color:#fff;margin:0;font-family:system-ui,sans-serif}header{display:flex;align-items:center;gap:12px;padding:14px 16px}header h1{font-size:20px;margin:0;flex:1}.hbtn,.backbtn{background:none;border:0;color:#fff;width:36px;height:36px}.hbtn svg,.backbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#loading{text-align:center;padding-top:80px;color:#ccc}#loading .big{font-size:40px;color:#f5c542;margin-bottom:12px}#drawer,#drawer-backdrop,#exitdlg,#minipill,#totop{display:none}</style>
+<link rel="preload" as="style" href="https://jewish-music.github.io/jewish-music/css/app.css?v=231" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://jewish-music.github.io/jewish-music/css/app.css?v=231"></noscript>
 </head>
 <body>
 <div id="app">
@@ -19,7 +22,7 @@
   </header>
 
   <main id="screen">
-    <div id="loading" class="empty" style="padding-top:80px"><div class="big">♪</div>Loading 23,309 songs…</div>
+    <div id="loading" class="empty" style="padding-top:80px"><div class="big">♪</div>Opening Admin…</div>
   </main>
 
   <!-- Floating pill mini-player -->
@@ -59,16 +62,12 @@
 
 <div id="yt-holder" aria-hidden="true"></div>
 
-<script defer src="https://jewish-music.github.io/jewish-music/js/config.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/hebrew.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/catalog.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/store.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/api.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/lyrics.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/player-web.js?v=227"></script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/player.js?v=227"></script>
+<script defer src="https://jewish-music.github.io/jewish-music/js/config.js?v=231"></script>
+<script defer src="https://jewish-music.github.io/jewish-music/js/catalog.js?v=231"></script>
+<script defer src="https://jewish-music.github.io/jewish-music/js/store.js?v=231"></script>
+<script defer src="https://jewish-music.github.io/jewish-music/js/api.js?v=231"></script>
 <script>window.JM_ADMIN_APP = true; if(!location.hash || location.hash === "#/home") location.hash = "#/admin";</script>
-<script defer src="https://jewish-music.github.io/jewish-music/js/app.js?v=227"></script>
+<script defer src="https://jewish-music.github.io/jewish-music/js/app.js?v=231"></script>
 <script>
   // jm-v201: the admin page never registered the service worker, so
   // Chrome never offered "Install app" — the admin could not be
@@ -83,5 +82,15 @@
   } catch (e) { /* offline cache is optional */ }
 </script>
 <script>window.addEventListener("DOMContentLoaded",function(){if(!location.hash || location.hash === "#/home")location.hash="#/admin";});</script>
+<script>
+  // Splash safety: never sit on the logo/loading forever. If boot has
+  // not replaced the loading screen in 8s, say so and offer a reload.
+  setTimeout(function () {
+    var l = document.getElementById('loading');
+    if (l && /Opening Admin/.test(l.textContent)) {
+      l.innerHTML = '<div class="big">♪</div>Admin is taking long to open.<br>Check the connection, then try again.<br><br><button class="btn" onclick="location.reload()">Reload</button>';
+    }
+  }, 8000);
+</script>
 </body>
 </html>
